@@ -7,17 +7,6 @@
 INPUT_FILE="$1"
 OUTPUT_FILE="$2"
 PRINT_OPTION="$3"
-TMP_INTERMEDIARY="$(dirname ${INPUT_FILE%.*})/$(basename ${INPUT_FILE%.*}).unscaled.png"
-SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
-
-# Determine the background image that we're going to use. If there
-# is an override image, we prefer that, else use the default.
-BACKGROUND_OVERRIDE="$SCRIPT_DIR/background-override.png"
-if [[ -f "$BACKGROUND_OVERRIDE" ]]; then
-  BACKGROUND_IMAGE="$BACKGROUND_OVERRIDE"
-else
-  BACKGROUND_IMAGE="$SCRIPT_DIR/background.png"
-fi
 
 # The 'digital' dither config is near-identical to how the actual
 # Game Boy Camera renders.
@@ -30,25 +19,16 @@ if [[ "$PRINT_OPTION" = "print" ]]; then
 fi
 
 # We convert our image to a black and white image of the correct
-# size, and have a temporary image here so we can place it on the
-# background template.
+# size. The image will be resized to 320px width while maintaining
+# its aspect ratio. If the height exceeds 1000px, it will be truncated
+# to 1000px and centered.
 magick "$INPUT_FILE" \
-  -resize 128x112^ \
+  -resize "320x" \
   -gravity center \
-  -extent 128x112 \
+  -crop "320x1000+0+0" \
+  +repage \
   -colorspace Gray \
   -brightness-contrast 0x40 \
   -ordered-dither "$dither_config" \
   -scale 200% \
-  +append \
-  "$TMP_INTERMEDIARY"
-
-# Generate the final image
-magick "$BACKGROUND_IMAGE" "$TMP_INTERMEDIARY" \
-  -gravity center \
-  -composite \
-  -scale 200% \
   "$OUTPUT_FILE"
-
-# Remove the temporary intermediary file.
-rm "$TMP_INTERMEDIARY"

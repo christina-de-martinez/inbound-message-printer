@@ -9,6 +9,8 @@ output/*
 !output/.gitkeep
 
 .env
+.DS_Store
+src/.DS_Store
 
 # If you want to use a custom image you can place it at this path
 src/background-override.png

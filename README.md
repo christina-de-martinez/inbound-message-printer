@@ -1,6 +1,8 @@
-# Game Boy Camera & Printer
+# Inbound Message Printer
 
-Gameboy Camera & Printer are two scripts which mimic a [Game Boy Camera](https://en.wikipedia.org/wiki/Game_Boy_Camera) and a [Game Boy Printer](https://en.wikipedia.org/wiki/Game_Boy_Printer).
+Based off of [gameboy-camera-printer by Brandon Romano](https://github.com/BrandonRomano/gameboy-camera-printer).
+
+When friends send an email to your Resend inbound email address, parse the attachments and receive a printout of the image they sent you.
 
 |                                                  Input                                                   |                                              Digital Output                                              |                                               Print Output                                               |
 | :------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------: |
@@ -9,6 +11,8 @@ Gameboy Camera & Printer are two scripts which mimic a [Game Boy Camera](https:/
 ## Usage
 
 ```sh
+# Install dependencies
+brew install imagemagick imagesnap
 # Copy the `.env.sample` file & modify the values in the `.env` file.
 cp .env.sample .env && $EDITOR .env
 # To start the script
@@ -21,6 +25,6 @@ A [Thermal Printer](https://en.wikipedia.org/wiki/Game_Boy_Printer#Thermal_paper
 
 ## Dependencies
 
-- [ImageMagick](https://imagemagick.org)
+- [ImageMagick](https://imagemagick.org):
 - [Python](https://www.python.org/downloads/)
 - [imagesnap](https://github.com/rharder/imagesnap)
