@@ -1,0 +1,24 @@
+{
+  "name": "inbound-message-printer",
+  "version": "1.0.0",
+  "description": "Webhook server for Resend Inbound to process email attachments and print them",
+  "main": "webhook-server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node webhook-server.js",
+    "dev": "node --watch webhook-server.js"
+  },
+  "keywords": [
+    "resend",
+    "webhook",
+    "printer",
+    "email"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "resend": "^6.4.2"
+  }
+}

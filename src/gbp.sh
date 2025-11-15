@@ -42,8 +42,8 @@ esc_pos_left_and_right_aligned_text() {
   # First we print the image
   esc_pos_raster_image "$INPUT_FILE"
   printf '\n'
-  # Add any configured print description
-  esc_pos_left_and_right_aligned_text "$GBCP_PRINT_DESCRIPTION" "$(date +%m/%d/%Y)"
+  # Add timestamp (right aligned)
+  esc_pos_left_and_right_aligned_text "" "$(date +"%H:%M %m/%d/%Y")"
   # Empty lines, for padding
   printf '\n%.0s' $(seq 1 "$GBCP_PRINTER_LINE_PADDING")
   # Cut command
