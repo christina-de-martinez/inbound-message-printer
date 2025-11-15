@@ -23,13 +23,53 @@ process_photo() {
   mv "$input_file" "$PROCESSED_DIR"
 }
 
+# Function to convert image to JPG if needed
+convert_to_jpg() {
+  local input_file="$1"
+  local output_file="${input_file%.*}.jpg"
+  
+  # Check if file needs conversion
+  local ext="${input_file##*.}"
+  # Convert to lowercase (compatible with older bash)
+  ext=$(echo "$ext" | tr '[:upper:]' '[:lower:]')
+  
+  if [[ "$ext" != "jpg" && "$ext" != "jpeg" ]]; then
+    echo "Converting $input_file to JPG..."
+    # Use ImageMagick to convert
+    if command -v magick &> /dev/null; then
+      magick "$input_file" -flatten -quality 95 "$output_file" && rm "$input_file"
+    elif command -v convert &> /dev/null; then
+      convert "$input_file" -flatten -quality 95 "$output_file" && rm "$input_file"
+    else
+      echo "Warning: ImageMagick not found. Cannot convert $input_file"
+      return 1
+    fi
+    echo "$output_file"
+  else
+    echo "$input_file"
+  fi
+}
+
 # Start the watcher
 while true
 do
 	for file in "$INPUT_DIR/"*
 	do
-		if [[ $file == *".jpg" ]]; then
-			process_photo $file
+		# Skip if it's a directory or doesn't exist
+		[[ ! -f "$file" ]] && continue
+		
+		# Get file extension
+		local ext="${file##*.}"
+		# Convert to lowercase (compatible with older bash)
+		ext=$(echo "$ext" | tr '[:upper:]' '[:lower:]')
+		
+		# Process image files (jpg, jpeg, png, heic, etc.)
+		if [[ "$ext" == "jpg" || "$ext" == "jpeg" || "$ext" == "png" || "$ext" == "heic" || "$ext" == "heif" ]]; then
+			# Convert to JPG if needed
+			local jpg_file=$(convert_to_jpg "$file")
+			if [[ -n "$jpg_file" && -f "$jpg_file" ]]; then
+				process_photo "$jpg_file"
+			fi
   		fi
 	done
 	sleep .1
